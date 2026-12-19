@@ -1,0 +1,131 @@
+:root{--text:#15213a;--body:#36465c;--muted:#54647a;--blue:#434ec6;--green:#00786d;--rule:#dfe5ef;--bg:#f5f7fc;scroll-behavior:smooth;scroll-padding-top:82px}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--body);-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{background:none;border:0;font:inherit;padding:0}
+a,button,label span{transition:color .18s,background-color .18s,box-shadow .18s}
+:focus-visible,input:focus-visible + span{outline:3px solid #6374e6;outline-offset:4px}
+[hidden],.defs{display:none!important}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.small{width:14px;height:14px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:10;background:white}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:3;background:#ffffffef;backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+nav,.brand,.links,.github,.actions,.button,.toolbar,.toolbar a,.toolbar h2,footer,button{display:flex;align-items:center;gap:9px}
+nav,footer{height:68px;font-size:14px;font-weight:550;justify-content:space-between}
+.brand{font-size:23px;letter-spacing:-.045em;color:var(--text);font-weight:740}
+.links{gap:34px}
+#menu{display:none}
+.links a:hover,.links a.active,.github:hover,footer a:hover,.toolbar a:hover,button:hover{color:var(--blue)}
+.github{color:var(--text);gap:7px}
+.github svg:first-child{width:20px;height:20px}
+.hero{position:relative;isolation:isolate;text-align:center;padding:64px 18px 54px;background:linear-gradient(#f7f9ff77,white),linear-gradient(110deg,#f1f1ff,white 39%,white 61%,#e8faf9)}
+.hero:before,.hero:after{content:"";position:absolute;inset:0 auto 0 0;z-index:-1;width:min(23%,500px);mask-image:linear-gradient(to right,black 55%,transparent 93%);background:url(assets/triage.svg) left center/100% auto no-repeat;pointer-events:none}
+.hero:after{background-image:url(assets/diagnosis.svg);left:auto;right:0;transform:scaleX(-1)}
+h1,h2,strong,dt,th,summary{color:var(--text)}
+h1{margin:0 auto;letter-spacing:-.036em;font-size:clamp(30px,3.25vw,46px);line-height:1.18;font-weight:680;text-wrap:balance}
+h1 span{display:block;font-size:clamp(62px,6.8vw,94px);font-weight:780;line-height:1.1;letter-spacing:-.06em;margin:0 auto 17px;width:fit-content;padding-right:.06em;color:var(--blue);background:linear-gradient(100deg,#5144c6 6%,#385cc9 42%,#008e8a 94%);background-clip:text;-webkit-text-fill-color:transparent}
+.status{margin:20px auto 27px;color:var(--muted);font-size:16px;font-weight:480}
+.status span{margin:0 6px}
+.actions{justify-content:center;gap:14px}
+.button{font-size:15px;font-weight:600;padding:10px 19px;border-radius:9px;background:white;border:1px solid #cfd6e4;color:var(--text);box-shadow:0 2px 4px #10235909}
+.button:hover{background:var(--bg);box-shadow:0 4px 10px #10235912}
+.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 8px #3937bd24}
+.primary:hover{background:#3540ad}
+.frame,dialog{border-radius:18px;background:white;border:1px solid var(--rule);box-shadow:0 8px 34px #182b580c,0 2px 4px #182b5806}
+.frame{padding:0 23px 23px}
+.toolbar{gap:18px;height:66px;font-size:14px;color:var(--muted);font-weight:530}
+.toolbar h2,.toolbar strong{margin:0 auto 0 0;font-size:17px;letter-spacing:-.02em}
+.toolbar h2 svg{color:var(--blue)}
+.toolbar a{gap:6px}
+.toolbar a svg{width:16px}
+.diagram,.diagram img{width:100%;display:block;height:auto;cursor:zoom-in}
+figcaption{max-width:720px;text-align:center;font-size:15px;line-height:1.55;margin:19px auto 0;color:var(--muted)}
+article{width:min(780px,90%);margin:8px auto 50px}
+section{padding:38px 0}
+section+section,footer{border-top:1px solid var(--rule)}
+h2{font-size:31px;line-height:1.25;letter-spacing:-.035em;margin:0 0 17px;font-weight:680}
+p{margin:0 0 16px}
+p:last-child,dl{margin:0}
+dl>div{display:grid;grid-template-columns:145px 1fr;gap:12px}
+dl>div+div{margin-top:20px}
+dt{font-weight:650;color:var(--blue)}
+dl>div:nth-child(2) dt{color:#176aaf}
+dl>div:last-child dt{color:var(--green)}
+dd{margin:0}
+.controls{display:flex;gap:22px;flex-wrap:wrap;margin:23px 0}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend,.note,caption,small{font-size:14px;color:var(--muted);line-height:1.55}
+legend{padding:0;margin-bottom:6px;font-weight:580}
+fieldset div{display:flex;border-radius:9px;background:#eef1f8;padding:4px}
+input{position:absolute;opacity:0;width:1px}
+label span{display:block;cursor:pointer;font-size:14px;font-weight:550;padding:5px 15px;border-radius:6px}
+label span:hover{color:var(--blue)}
+input:checked+span{color:var(--blue);background:white;box-shadow:0 1px 5px #19234324}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin-bottom:16px;line-height:1.35}
+caption{text-align:left;margin:0 0 10px}
+th,td{border-bottom:1px solid var(--rule);padding:16px 12px}
+th{font-weight:600}
+thead{background:var(--bg);font-size:14px}
+th:first-child{text-align:left}
+td:nth-child(3){font-weight:650;color:var(--blue)}
+td:last-child{font-weight:650;color:var(--green)}
+small{display:block;font-weight:400;margin-top:3px}
+.note{margin:0 0 8px}
+summary{font-weight:600;cursor:pointer;margin:22px 0 8px}
+details p{font-size:16px}
+.bib{position:relative}
+pre{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border-radius:12px;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#copyBtn{position:absolute;top:13px;right:15px;font-size:13px;gap:5px;background:white;border:1px solid var(--rule);padding:4px 9px;border-radius:7px}
+#copyBtn svg{width:15px}
+footer{height:90px}
+footer .brand{font-size:18px}
+dialog{width:fit-content;max-width:96vw;max-height:96dvh;padding:0;overflow:hidden}
+dialog::backdrop{background:#101a33b8}
+dialog .toolbar{padding:0 18px;height:56px}
+dialog button{padding:5px}
+.viewport{overflow:auto;max-height:calc(95dvh - 58px);padding:0 12px 12px}
+.viewport img{width:min(92vw,168dvh);display:block;cursor:zoom-in}
+.viewport.zoomed img{width:clamp(1500px,170vw,3100px);cursor:zoom-out}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:950px){
+  .hero:before,.hero:after{width:27%;background-position:left 2%;opacity:.65}
+  .links{gap:20px}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  .links{display:none;position:absolute;inset:56px 0 auto;background:white;padding:12px 5%;border-bottom:1px solid var(--rule);justify-content:space-between;font-size:13px;gap:6px}
+  .links.open{display:flex}
+  .github{margin-left:auto;margin-right:8px}
+  #menu{display:flex;padding:9px}
+  nav{height:56px}
+  .brand{font-size:21px}
+  .hero{padding:46px 14px 36px}
+  .hero:before,.hero:after{width:min(30%,150px);background-position:left 14%}
+  h1{font-size:clamp(23px,5.6vw,30px);line-height:1.22;max-width:520px}
+  h1 br{display:none}
+  .status{font-size:14px;margin:16px auto 23px}
+  .button{font-size:13px;gap:6px;padding:10px clamp(7px,2.7vw,12px)}
+  .actions{gap:9px;flex-wrap:wrap}
+  .toolbar{gap:13px;font-size:12px;height:51px}
+  .toolbar h2{font-size:14px}
+  .toolbar h2 svg,.toolbar a span{display:none}
+  .frame{padding:0 10px 12px;border-radius:12px}
+  figcaption{font-size:14px;margin:16px auto}
+  section{padding:28px 0}
+  h2{font-size:26px}
+  dl>div{display:block}
+  dt{margin-bottom:4px}
+  .controls{gap:12px}
+  label span{padding:5px 9px;font-size:13px}
+  table{font-size:14px}
+  th,td{padding:12px 4px}
+  thead,small{font-size:12px}
+  th:first-child{width:35%}
+  .note,caption{font-size:13px}
+  pre{font-size:12px;padding:48px 14px 16px}
+  .viewport img{width:calc(96vw - 26px)}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none}}
+@media print{header,.actions,.toolbar a,.controls,#copyBtn,footer{display:none}.hero{padding:0 0 24px}.frame{box-shadow:none}figure,table,.bib{break-inside:avoid}section{padding:18px 0}h1 span{-webkit-text-fill-color:var(--blue)}}

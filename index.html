@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvoTD: Decoupled Memory Evolution for Specialty Triage and Diagnostic Inference</title>
+  <meta name="description" content="EvoTD keeps specialty routing rules separate from diagnostic notes in medical question answering. Explore the framework and results on NEJMQA and MMLU-Pro Health.">
+  <meta property="og:title" content="EvoTD · Decoupled Memory Evolution for Specialty Triage and Diagnostic Inference">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="How can a model learn from past answers without letting diagnostic notes choose the specialty?">
+  <meta property="og:image" content="https://zhihaopeng-cityu.github.io/ICLR27---EvoTD/assets/framework.png">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="repo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.28-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+  </svg>
+  <a class="skip" href="#abstract">Skip to abstract</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="34" alt="">EvoTD</a>
+    <div class="links" id="links">
+      <a href="#framework">Framework</a><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </div>
+    <a class="github" href="https://github.com/ZhihaoPENG-CityU/ICLR27---EvoTD"><svg><use href="#repo"/></svg>GitHub<svg class="small"><use href="#out"/></svg></a>
+    <button id="menu" aria-label="Section navigation" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </nav></header>
+  <main>
+    <div class="hero">
+      <h1><span>EvoTD</span>Decoupled Memory Evolution for<br> Specialty Triage and Diagnostic Inference</h1>
+      <p class="status">ICLR 2027 <span>·</span> Under double-blind review</p>
+      <div class="actions">
+        <a class="button primary" href="#framework"><svg><use href="#graph"/></svg>Explore framework</a>
+        <a class="button" href="#results"><svg><use href="#bars"/></svg>View results</a>
+      </div>
+    </div>
+    <figure id="framework" class="wrap">
+      <div class="frame">
+        <div class="toolbar">
+          <h2><svg><use href="#graph"/></svg>System architecture</h2>
+          <a href="assets/framework.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Vector PDF</a>
+          <a href="assets/framework.png" class="enlarge" aria-label="Enlarge architecture diagram"><svg><use href="#zoom"/></svg><span>Enlarge</span></a>
+        </div>
+        <a class="enlarge diagram" href="assets/framework.png" aria-label="View full-size architecture diagram"><img src="assets/framework.png" width="3100" height="1537" alt="TriageEvo updates specialty rules above the case pipeline. DiagnosisEvo supplies entity-matched notes below it. ReliHarness screens both kinds of memory."></a>
+      </div>
+      <figcaption><strong>Figure 2.</strong> Specialty selection guides the answer. Diagnostic notes can inform that answer, but the router never reads them.</figcaption>
+    </figure>
+    <article>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>A medical question can point to several specialties. The choice matters because each specialty gives different weight to the same evidence. If a model uses old diagnostic notes to make that choice, it can pick up the specialty label from a note before it has considered the case.</p>
+        <p>EvoTD keeps two kinds of memory separate. One records how to distinguish commonly confused specialties. The other stores reasoning from correctly answered questions. Once the model selects a specialty, it can use a matching note to answer the question in a single pass.</p>
+        <p>With structured prompts and thinking disabled, EvoTD improved answer accuracy over direct prompting by <strong>7.1 percentage points on NEJMQA</strong> and <strong>6.1 points on MMLU-Pro Health</strong>, averaged across three seeds.</p>
+      </section>
+      <section id="method">
+        <h2>How EvoTD works</h2>
+        <dl>
+          <div><dt>DualEvo</dt><dd>Repeated routing errors suggest changes to specialty rules. EvoTD accepts a change only if it preserves previous correct routes on a separate replay set. Correctly answered cases supply diagnostic notes indexed by specialty and answer entity.</dd></div>
+          <div><dt>SkillRoute</dt><dd>Clear cases follow boundary rules. For less certain cases, the router scores evidence against a graph of 47 domains and 149 cues. When the signals conflict, a language model weighs the evidence and selects a specialty.</dd></div>
+          <div><dt>ReliHarness</dt><dd>During the first 30% of an online stream, the model answers without notes. After warmup, it can use at most one eligible note per question. The system tracks outcomes and retires notes or rules that meet its harm thresholds.</dd></div>
+        </dl>
+      </section>
+      <section id="results">
+        <h2>Benchmark results</h2>
+        <p>Both methods use DeepSeek-v4-Flash. For these held-out tests, EvoTD freezes its memory before the first test question. Compare answer accuracy with the same prompt style and thinking mode.</p>
+        <div class="controls" hidden>
+          <fieldset><legend>Prompt style</legend><div>
+            <label><input type="radio" name="prompt" value="structured" checked><span>Structured</span></label>
+            <label><input type="radio" name="prompt" value="cot"><span>Chain of thought</span></label>
+          </div></fieldset>
+          <fieldset><legend>Thinking mode</legend><div>
+            <label><input type="radio" name="thinking" value="off" checked><span>Off</span></label>
+            <label><input type="radio" name="thinking" value="on"><span>On</span></label>
+          </div></fieldset>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <table>
+            <caption>Answer accuracy (%) · Structured prompts, thinking off</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Direct</th><th scope="col">EvoTD</th><th scope="col">Gain (pp)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NEJMQA<small>244 questions</small></th><td>68.03</td><td>75.14 <small>± 2.26</small></td><td>+7.10</td></tr>
+              <tr><th scope="row">MMLU-Pro Health<small>246 questions</small></th><td>74.80</td><td>80.89 <small>± 0.82</small></td><td>+6.10</td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="source">Table 3 reports paired gains in percentage points (pp). The 95% bootstrap intervals are +2.87 to +11.48 on NEJMQA and +2.71 to +9.76 on MMLU-Pro Health. Rounding can affect the last digit.</p>
+        </div>
+        <p class="note">EvoTD values show the mean ± sample standard deviation across three seeds. The direct baseline uses temperature 0.</p>
+        <details><summary>What do these tests measure?</summary><p>Both benchmarks use multiple-choice questions. The experiments leave open how well notes transfer to previously unseen answer entities. They do not measure real-world routing or patient outcomes. EvoTD is a research framework and is not intended for clinical deployment.</p></details>
+      </section>
+      <section id="citation">
+        <h2>Citation</h2>
+        <p>Provisional BibTeX for the anonymous manuscript.</p>
+        <div class="bib"><button id="copyBtn" hidden><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+<pre><code>@unpublished{evotd,
+  title = {{EvoTD}: Decoupled Memory Evolution for
+           Specialty Triage and Diagnostic Inference},
+  author = {Anonymous},
+  note = {Under review at ICLR 2027}
+}</code></pre></div>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="26" alt="">EvoTD</a><a href="#top">Back to top ↑</a></footer>
+  <dialog aria-label="System architecture">
+    <div class="toolbar"><strong>System architecture</strong><button id="scale">Zoom in</button><button id="close" aria-label="Close diagram">✕</button></div>
+    <div class="viewport" tabindex="0"><img src="assets/framework.png" alt="EvoTD architecture, enlarged view"></div>
+  </dialog>
+</body>
+</html>
