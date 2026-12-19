@@ -8,7 +8,7 @@
   <meta property="og:title" content="EvoTD · Decoupled Memory Evolution for Specialty Triage and Diagnostic Inference">
   <meta property="og:type" content="website">
   <meta property="og:description" content="How can a model learn from past answers without letting diagnostic notes choose the specialty?">
-  <meta property="og:image" content="https://zhihaopeng-cityu.github.io/ICLR27---EvoTD/assets/framework.png">
+  <meta property="og:image" content="https://zhihaopeng-cityu.github.io/ICLR27---EvoTD/assets/figure-1.png">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
@@ -35,22 +35,22 @@
   <main>
     <div class="hero">
       <h1><span>EvoTD</span>Decoupled Memory Evolution for<br> Specialty Triage and Diagnostic Inference</h1>
-      <p class="status">ICLR 2027 <span>·</span> Under double-blind review</p>
+      <p class="status">ICLR 2027</p>
       <div class="actions">
-        <a class="button primary" href="#framework"><svg><use href="#graph"/></svg>Explore framework</a>
+        <a class="button primary" href="https://openreview.net/pdf?id=1ZRh6trTjq" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Paper on OpenReview<svg class="small"><use href="#out"/></svg></a>
         <a class="button" href="#results"><svg><use href="#bars"/></svg>View results</a>
       </div>
     </div>
     <figure id="framework" class="wrap">
       <div class="frame">
         <div class="toolbar">
-          <h2><svg><use href="#graph"/></svg>System architecture</h2>
-          <a href="assets/framework.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Vector PDF</a>
-          <a href="assets/framework.png" class="enlarge" aria-label="Enlarge architecture diagram"><svg><use href="#zoom"/></svg><span>Enlarge</span></a>
+          <h2><svg><use href="#graph"/></svg>Framework comparison</h2>
+          <a href="assets/figure-1.pdf" target="_blank" rel="noopener" aria-label="Figure 1 PDF"><svg><use href="#file"/></svg>PDF</a>
+          <a href="assets/figure-1.png" class="enlarge" aria-label="Enlarge figure 1"><svg><use href="#zoom"/></svg><span>Enlarge</span></a>
         </div>
-        <a class="enlarge diagram" href="assets/framework.png" aria-label="View full-size architecture diagram"><img src="assets/framework.png" width="3100" height="1537" alt="TriageEvo updates specialty rules above the case pipeline. DiagnosisEvo supplies entity-matched notes below it. ReliHarness screens both kinds of memory."></a>
+        <a class="enlarge diagram" href="assets/figure-1.png" aria-label="View full-size figure 1"><img src="assets/figure-1.png" width="2400" height="1142" alt="Four approaches to medical question answering, from fixed model parameters to separate triage and diagnostic memories."></a>
       </div>
-      <figcaption><strong>Figure 2.</strong> Specialty selection guides the answer. Diagnostic notes can inform that answer, but the router never reads them.</figcaption>
+      <figcaption><strong>Figure 1.</strong> Panels (a)–(c) show fixed parameters, static knowledge and a shared memory. In (d), EvoTD separates triage rules from diagnostic notes so that only triage can guide specialty selection.</figcaption>
     </figure>
     <article>
       <section id="abstract">
@@ -92,25 +92,49 @@
           <p class="note" id="source">Table 3 reports paired gains in percentage points (pp). The 95% bootstrap intervals are +2.87 to +11.48 on NEJMQA and +2.71 to +9.76 on MMLU-Pro Health. Rounding can affect the last digit.</p>
         </div>
         <p class="note">EvoTD values show the mean ± sample standard deviation across three seeds. The direct baseline uses temperature 0.</p>
+        <figure id="figure-3">
+              <div class="frame">
+                <div class="toolbar">
+                  <h3><svg><use href="#bars"/></svg>Accuracy and inference calls</h3>
+                  <a href="assets/figure-3.pdf" target="_blank" rel="noopener" aria-label="Figure 3 PDF"><svg><use href="#file"/></svg>PDF</a>
+                  <a href="assets/figure-3.png" class="enlarge" aria-label="Enlarge figure 3"><svg><use href="#zoom"/></svg><span>Enlarge</span></a>
+                </div>
+                <a class="enlarge diagram" href="assets/figure-3.png" aria-label="View full-size figure 3"><img src="assets/figure-3.png" width="2400" height="1894" alt="Answer accuracy versus the average number of LLM calls per test question on NEJMQA and MMLU-Pro Health."></a>
+              </div>
+              <figcaption><strong>Figure 3.</strong> With thinking enabled, EvoTD averages about 1.6 model calls per question, compared with about 13 for GSEM. The plot shows three-seed means and excludes offline note generation.</figcaption>
+            </figure>
+        <figure id="figure-4">
+              <div class="frame">
+                <div class="toolbar">
+                  <h3><svg><use href="#bars"/></svg>Diagnosis design history</h3>
+                  <a href="assets/figure-4.pdf" target="_blank" rel="noopener" aria-label="Figure 4 PDF"><svg><use href="#file"/></svg>PDF</a>
+                  <a href="assets/figure-4.png" class="enlarge" aria-label="Enlarge figure 4"><svg><use href="#zoom"/></svg><span>Enlarge</span></a>
+                </div>
+                <a class="enlarge diagram" href="assets/figure-4.png" aria-label="View full-size figure 4"><img src="assets/figure-4.png" width="2400" height="1541" alt="Answer accuracy on the left axis and routing accuracy on the right across seven stages of the diagnosis channel."></a>
+              </div>
+              <figcaption><strong>Figure 4.</strong> Each stage used the evaluation protocol in place at the time. The sequence documents design changes, so differences between stages cannot isolate the effect of any single change.</figcaption>
+            </figure>
         <details><summary>What do these tests measure?</summary><p>Both benchmarks use multiple-choice questions. The experiments leave open how well notes transfer to previously unseen answer entities. They do not measure real-world routing or patient outcomes. EvoTD is a research framework and is not intended for clinical deployment.</p></details>
       </section>
       <section id="citation">
         <h2>Citation</h2>
-        <p>Provisional BibTeX for the anonymous manuscript.</p>
+        <p>ICLR 2027 · <a href="https://openreview.net/pdf?id=1ZRh6trTjq" target="_blank" rel="noopener">OpenReview PDF</a></p>
         <div class="bib"><button id="copyBtn" hidden><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
-<pre><code>@unpublished{evotd,
+<pre><code>@misc{evotd2027,
   title = {{EvoTD}: Decoupled Memory Evolution for
            Specialty Triage and Diagnostic Inference},
   author = {Anonymous},
-  note = {Under review at ICLR 2027}
+  howpublished = {ICLR 2027},
+  year = {2027},
+  url = {https://openreview.net/pdf?id=1ZRh6trTjq}
 }</code></pre></div>
       </section>
     </article>
   </main>
   <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="26" alt="">EvoTD</a><a href="#top">Back to top ↑</a></footer>
-  <dialog aria-label="System architecture">
-    <div class="toolbar"><strong>System architecture</strong><button id="scale">Zoom in</button><button id="close" aria-label="Close diagram">✕</button></div>
-    <div class="viewport" tabindex="0"><img src="assets/framework.png" alt="EvoTD architecture, enlarged view"></div>
+  <dialog aria-labelledby="figure-title">
+    <div class="toolbar"><strong id="figure-title">Framework comparison</strong><button id="scale">Zoom in</button><button id="close" aria-label="Close diagram">✕</button></div>
+    <div class="viewport" tabindex="0"><img src="assets/figure-1.png" alt="Framework comparison"></div>
   </dialog>
 </body>
 </html>

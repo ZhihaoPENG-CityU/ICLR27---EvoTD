@@ -40,6 +40,13 @@ if (dialog.showModal) {
   document.querySelectorAll('.enlarge').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
+    const figure = link.closest('figure');
+    const image = figure.querySelector('img');
+    const preview = view.querySelector('img');
+    preview.src = image.src;
+    preview.alt = image.alt;
+    preview.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+    dialog.querySelector('strong').textContent = figure.querySelector('h2, h3').textContent;
     dialog.showModal();
     resizeDiagram(window.innerWidth < 800);
   }));
